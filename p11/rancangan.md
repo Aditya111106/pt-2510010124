@@ -1,8 +1,8 @@
 # Rancangan Top-Down: Sistem Pengelolaan Kas Kelas
 
 ## Identitas
-- Nama:
-- NPM:
+- Nama: Aditya Hendy Novian
+- NPM: 2510010124
 - Pertemuan: 11
 - Judul program: Sistem Pengelolaan Kas Kelas
 
