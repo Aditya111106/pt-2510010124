@@ -7,20 +7,20 @@
 - Judul program: Sistem Pengelolaan Kas Kelas
 
 ## 1. Masalah dan Pengguna
-Program Sistem Pengelolaan Kas Kelas dibuat untuk membantu bendahara kelas mencatat pembayaran iuran mingguan dari 30 siswa. Setiap siswa membayar Rp5.000 setiap minggu. Program dapat menampilkan daftar siswa, mencatat pembayaran beserta tanggalnya, menampilkan siswa yang belum membayar, dan menghitung total kas yang terkumpul. Status pembayaran mengikuti minggu berjalan dan diperbarui menjadi belum membayar ketika minggu baru dimulai. Program selesai ketika bendahara memilih menu keluar.
+Program Sistem Pengelolaan Kas Kelas dibuat untuk membantu bendahara kelas mencatat pembayaran iuran mingguan dari 26 siswa. Setiap siswa membayar Rp5.000 setiap minggu. Program dapat menampilkan daftar siswa, mencatat pembayaran beserta tanggalnya, menampilkan siswa yang belum membayar, dan menghitung total kas yang terkumpul. Status pembayaran mengikuti minggu berjalan dan diperbarui menjadi belum membayar ketika minggu baru dimulai. Program selesai ketika bendahara memilih menu keluar.
 
 ## 2. Data yang Disimpan
 
 | Larik/variabel | Tipe | Isi | Berubah? |
 |---|---|---|---|
-| `nama` | `string[30]` | Nama 30 siswa | Tidak |
-| `sudah_bayar` | `bool[30]` | Status pembayaran minggu berjalan | Ya |
-| `tanggal` | `string[30]` | Tanggal pembayaran terakhir | Ya |
-| `minggu_bayar` | `string[30]` | Identitas minggu saat siswa membayar | Ya |
-| `jumlah_siswa` | `const int` | Jumlah siswa, yaitu 30 | Tidak |
+| `nama` | `string[26]` | Nama 26 siswa | Tidak |
+| `sudah_bayar` | `bool[26]` | Status pembayaran minggu berjalan | Ya |
+| `tanggal` | `string[26]` | Tanggal pembayaran terakhir | Ya |
+| `minggu_bayar` | `string[26]` | Identitas minggu saat siswa membayar | Ya |
+| `jumlah_siswa` | `const int` | Jumlah siswa, yaitu 26 | Tidak |
 | `pilihan` | `int` | Pilihan menu pengguna | Ya |
 
-Nominal iuran mingguan adalah Rp5.000. Target kas jika seluruh siswa membayar adalah 30 × Rp5.000 = Rp150.000.
+Nominal iuran mingguan adalah Rp5.000. Target kas jika seluruh siswa membayar adalah 26 × Rp5.000 = Rp130.000.
 
 Larik `minggu_bayar` digunakan untuk mengetahui apakah pembayaran siswa tercatat pada minggu yang sedang berjalan. Minggu dimulai pada hari Senin. Data program ini disimpan di memori selama program berjalan; belum menggunakan penyimpanan berkas permanen.
 
@@ -69,15 +69,9 @@ Catatan: `kunciMingguIni` juga dipakai oleh `main` untuk menentukan minggu berja
 |---|---|---|
 | 1 | Memilih siswa nomor 1 dan mencatat pembayaran. | Status siswa berubah menjadi sudah bayar, tanggal tercatat, dan total bertambah Rp5.000. |
 | 2 | Memasukkan huruf saat program meminta nomor menu. | Program menolak input dan meminta bilangan bulat kembali. |
-| 3 | Memasukkan nomor siswa 0 atau 31. | Program menolak nomor di luar rentang 1–30. |
+| 3 | Memasukkan nomor siswa 0 atau 27. | Program menolak nomor di luar rentang 1–26. |
 | 4 | Mencatat pembayaran untuk siswa yang sama dua kali pada minggu yang sama. | Pembayaran kedua ditolak agar tidak terjadi pembayaran ganda. |
-| 5 | Memeriksa rekap setelah 30 siswa membayar. | Total kas menunjukkan Rp150.000 dan semua siswa berstatus sudah membayar. |
+| 5 | Memeriksa rekap setelah 26 siswa membayar. | Total kas menunjukkan Rp150.000 dan semua siswa berstatus sudah membayar. |
 | 6 | Memulai minggu baru. | Status pembayaran minggu sebelumnya tidak dihitung sebagai pembayaran minggu baru. |
 
-## Catatan implementasi
-- Program menggunakan larik sejajar dan kapasitas tetap 30 siswa.
-- Tidak ada variabel global untuk data siswa.
-- Parameter larik yang hanya dibaca menggunakan `const`.
-- Input bilangan menggunakan `cin.fail` melalui `cin` dalam fungsi `bacaBulat`, `clear`, dan `ignore`.
-- Program menggunakan C++20.
-- Data belum disimpan ke file, sehingga data pembayaran akan hilang ketika program ditutup.
+
